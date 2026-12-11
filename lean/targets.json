@@ -24,6 +24,30 @@
           "value": "该恒等式把 A400645 的增长常数刻画为一个自然的平方和方程的最大实解。\n\n直接展开两边即得恒等式。由于变量的平方加一没有实零点，左端的零点就是该四次多项式的实根。将该四次多项式分解为两个首项系数与常数项均为一的二次式之积，其中第一个的一次项系数为一与 13 的平方根之和的一半的相反数，第二个的一次项系数为 13 的平方根与一之差的一半，即可确认最大实根就是陈述中给出的常数。"
         }
       },
+      "review": {
+        "boundary_cases": "y=0 excluded; the zeros are the roots of Q (the factor y^2+1 has none).",
+        "correspondence": {
+          "conclusion": "The displayed identity and the characterization of r as the largest real zero.",
+          "correspondence": "lhs y=(sum_{i<4} y^{-i})^2-3 sum_{i<4} y^{-2i} written with inverses; I expanded both sides and the identity with -2(y^2+1)Q(y)/y^6 holds for y≠0 exactly as in the source. IsGreatest of {y≠0 | lhs y=0} at r is 'the largest real solution is r'.",
+          "definitions": "Q(y)=y^4-y^3-y^2-y+1, r=(1+sqrt13+sqrt(2sqrt13-2))/4.",
+          "hypotheses": "y≠0.",
+          "reviewer": "site-review-sQKv3yIngkNyRMpavhJ7gES-vs6ODIePYFdMvSs_ijE",
+          "scope": "Original curated target direct-591f17ba38a2df22050eff48 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $Q(y)=y^4-y^3-y^2-y+1$ and $r=(1+\\sqrt{13}+\\sqrt{2\\sqrt{13}-2})/4$. For every real $y\\ne0$, $\\big(\\sum_{i=0}^{3}y^{-i}\\big)^2-3\\sum_{i=0}^{3}y^{-2i}=-\\dfrac{2(y^2+1)Q(y)}{y^6}$. Consequently $r$ is the largest nonzero real $y$ for which the left-hand side vanishes."
+        },
+        "dependencies": "Factorization Q(y)=(y^2-beta y+1)(y^2+(beta-1)y+1) with beta=(1+sqrt13)/2.",
+        "domains": "y real nonzero.",
+        "evidence": {
+          "audit_sha256": "b2150cb7d19800de534ddeba8f4a81ae0c80b6aad70ebee14ee8dca1733a9efa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "147c8e9f911686ff6152354cefc17647a0056ed3c74614ad9793fdd1c65c49f7"
+        },
+        "nonvacuity": "r itself is a zero (Q(r)=0).",
+        "preparer": "site-publication-bccf652fd3134202f05683c88898d25ff241080c",
+        "reviewer": "site-review-sQKv3yIngkNyRMpavhJ7gES-vs6ODIePYFdMvSs_ijE",
+        "source_sha256": "14760739ee1c065403bba645863a42e078fbd3b416d44ceba305c34c0e2e6f8d",
+        "target_digest": "eab838a0e94d163125020bc21a5bf6ad3cfa87567773dd7184e09dd65e635f16"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "bccf652fd3134202f05683c88898d25ff241080c",
         "sha256": "14760739ee1c065403bba645863a42e078fbd3b416d44ceba305c34c0e2e6f8d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eab838a0e94d163125020bc21a5bf6ad3cfa87567773dd7184e09dd65e635f16"
     }
   }

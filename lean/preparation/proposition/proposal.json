@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $Q(y)=y^4-y^3-y^2-y+1$ and $r=(1+\\sqrt{13}+\\sqrt{2\\sqrt{13}-2})/4$. For every real $y\\ne0$, $\\big(\\sum_{i=0}^{3}y^{-i}\\big)^2-3\\sum_{i=0}^{3}y^{-2i}=-\\dfrac{2(y^2+1)Q(y)}{y^6}$. Consequently $r$ is the largest nonzero real $y$ for which the left-hand side vanishes.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- r = (1 + sqrt 13 + sqrt(2 sqrt 13 - 2)) / 4 and Q(y) = y^4 - y^3 - y^2 - y + 1 (source definition of r)\nnoncomputable def rConst : ℝ :=\n  (1 + Real.sqrt 13 + Real.sqrt (2 * Real.sqrt 13 - 2)) / 4\n\nnoncomputable def lhs (y : ℝ) : ℝ :=\n  (∑ i ∈ Finset.range 4, y⁻¹ ^ i) ^ 2 - 3 * ∑ i ∈ Finset.range 4, y⁻¹ ^ (2 * i)\n\ndef wishpool_target_prop : Prop :=\n  (∀ y : ℝ, y ≠ 0 →\n    lhs y = -(2 * (y ^ 2 + 1) * (y ^ 4 - y ^ 3 - y ^ 2 - y + 1)) / y ^ 6) ∧\n  IsGreatest {y : ℝ | y ≠ 0 ∧ lhs y = 0} rConst\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-bccf652fd3134202f05683c88898d25ff241080c",
+  "reading": {
+    "en": {
+      "contribution": "Expanding both sides gives the identity directly. Since one plus the square of the variable has no real zeros, the zeros of the left side are the real roots of the quartic polynomial. Factoring the quartic polynomial as the product of two quadratics, each with leading coefficient and constant term equal to one, the first with linear coefficient equal to minus half the sum of one and the square root of 13, the second with linear coefficient equal to half the difference between the square root of 13 and one, identifies the largest real root as the constant given in the statement.",
+      "credit": "The identity was recorded by Charles L. Hohn in A289917. The proof is by Haobo Ma and Wenlin Zhang.",
+      "motivation": "The identity characterises the growth constant of A400645 as the largest real solution of a natural sum-of-squares equation.",
+      "statement": "Let $Q(y)=y^4-y^3-y^2-y+1$ and $r=(1+\\sqrt{13}+\\sqrt{2\\sqrt{13}-2})/4$. For every real $y\\ne0$, $\\big(\\sum_{i=0}^{3}y^{-i}\\big)^2-3\\sum_{i=0}^{3}y^{-2i}=-\\dfrac{2(y^2+1)Q(y)}{y^6}$. Consequently $r$ is the largest nonzero real $y$ for which the left-hand side vanishes.",
+      "title": "Hohn's algebraic identity and the largest root of the quartic"
+    },
+    "zh": {
+      "contribution": "直接展开两边即得恒等式。由于变量的平方加一没有实零点，左端的零点就是该四次多项式的实根。将该四次多项式分解为两个首项系数与常数项均为一的二次式之积，其中第一个的一次项系数为一与 13 的平方根之和的一半的相反数，第二个的一次项系数为 13 的平方根与一之差的一半，即可确认最大实根就是陈述中给出的常数。",
+      "credit": "该恒等式由 Charles L. Hohn 记录于 A289917。证明由 Haobo Ma 与 Wenlin Zhang 给出。",
+      "motivation": "该恒等式把 A400645 的增长常数刻画为一个自然的平方和方程的最大实解。",
+      "statement": "设 $Q(y)=y^4-y^3-y^2-y+1$，$r=(1+\\sqrt{13}+\\sqrt{2\\sqrt{13}-2})/4$。对每个实数 $y\\ne0$，有 $\\big(\\sum_{i=0}^{3}y^{-i}\\big)^2-3\\sum_{i=0}^{3}y^{-2i}=-\\dfrac{2(y^2+1)Q(y)}{y^6}$。因此 $r$ 是使左端为零的最大非零实数 $y$。",
+      "title": "Hohn 的代数恒等式与四次多项式的最大根"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-050931-7E82-HohnSAlgebraicIdentityAndTheLargestRootOfTheQuartic",
+  "review_scope": {
+    "boundary_cases": "y=0 excluded; the zeros are the roots of Q (the factor y^2+1 has none).",
+    "correspondence": {
+      "conclusion": "The displayed identity and the characterization of r as the largest real zero.",
+      "correspondence": "lhs y=(sum_{i<4} y^{-i})^2-3 sum_{i<4} y^{-2i} written with inverses; I expanded both sides and the identity with -2(y^2+1)Q(y)/y^6 holds for y≠0 exactly as in the source. IsGreatest of {y≠0 | lhs y=0} at r is 'the largest real solution is r'.",
+      "definitions": "Q(y)=y^4-y^3-y^2-y+1, r=(1+sqrt13+sqrt(2sqrt13-2))/4.",
+      "hypotheses": "y≠0.",
+      "reviewer": "site-review-sQKv3yIngkNyRMpavhJ7gES-vs6ODIePYFdMvSs_ijE",
+      "scope": "Original curated target direct-591f17ba38a2df22050eff48 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $Q(y)=y^4-y^3-y^2-y+1$ and $r=(1+\\sqrt{13}+\\sqrt{2\\sqrt{13}-2})/4$. For every real $y\\ne0$, $\\big(\\sum_{i=0}^{3}y^{-i}\\big)^2-3\\sum_{i=0}^{3}y^{-2i}=-\\dfrac{2(y^2+1)Q(y)}{y^6}$. Consequently $r$ is the largest nonzero real $y$ for which the left-hand side vanishes."
+    },
+    "dependencies": "Factorization Q(y)=(y^2-beta y+1)(y^2+(beta-1)y+1) with beta=(1+sqrt13)/2.",
+    "domains": "y real nonzero.",
+    "nonvacuity": "r itself is a zero (Q(r)=0).",
+    "preparer": "site-publication-bccf652fd3134202f05683c88898d25ff241080c",
+    "reviewer": "site-review-sQKv3yIngkNyRMpavhJ7gES-vs6ODIePYFdMvSs_ijE",
+    "source_sha256": "14760739ee1c065403bba645863a42e078fbd3b416d44ceba305c34c0e2e6f8d",
+    "target_digest": "eab838a0e94d163125020bc21a5bf6ad3cfa87567773dd7184e09dd65e635f16"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 1195–1201",
+    "path": "README.md",
+    "prior_credit": "The identity was recorded by Charles L. Hohn in A289917. The proof is by Haobo Ma and Wenlin Zhang.",
+    "revision": "bccf652fd3134202f05683c88898d25ff241080c",
+    "sha256": "14760739ee1c065403bba645863a42e078fbd3b416d44ceba305c34c0e2e6f8d"
+  },
+  "source_digest": "14760739ee1c065403bba645863a42e078fbd3b416d44ceba305c34c0e2e6f8d",
+  "sources": {
+    "README.md": {
+      "sha256": "14760739ee1c065403bba645863a42e078fbd3b416d44ceba305c34c0e2e6f8d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- r = (1 + sqrt 13 + sqrt(2 sqrt 13 - 2)) / 4 and Q(y) = y^4 - y^3 - y^2 - y + 1 (source definition of r)\nnoncomputable def rConst : ℝ :=\n  (1 + Real.sqrt 13 + Real.sqrt (2 * Real.sqrt 13 - 2)) / 4\n\nnoncomputable def lhs (y : ℝ) : ℝ :=\n  (∑ i ∈ Finset.range 4, y⁻¹ ^ i) ^ 2 - 3 * ∑ i ∈ Finset.range 4, y⁻¹ ^ (2 * i)\n\ndef wishpool_target_prop : Prop :=\n  (∀ y : ℝ, y ≠ 0 →\n    lhs y = -(2 * (y ^ 2 + 1) * (y ^ 4 - y ^ 3 - y ^ 2 - y + 1)) / y ^ 6) ∧\n  IsGreatest {y : ℝ | y ≠ 0 ∧ lhs y = 0} rConst\n",
+    "state": "preparing",
+    "target_digest": "eab838a0e94d163125020bc21a5bf6ad3cfa87567773dd7184e09dd65e635f16"
+  },
+  "target_id": "proposition"
+}

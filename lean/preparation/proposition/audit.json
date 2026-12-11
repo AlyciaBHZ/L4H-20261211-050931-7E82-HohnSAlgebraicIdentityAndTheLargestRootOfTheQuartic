@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "y=0 excluded; the zeros are the roots of Q (the factor y^2+1 has none).\n\nRetained upstream correspondence argument: lhs y=(sum_{i<4} y^{-i})^2-3 sum_{i<4} y^{-2i} written with inverses; I expanded both sides and the identity with -2(y^2+1)Q(y)/y^6 holds for y≠0 exactly as in the source. IsGreatest of {y≠0 | lhs y=0} at r is 'the largest real solution is r'.",
+      "clause": "curated-target",
+      "conclusion": "The displayed identity and the characterization of r as the largest real zero.\n\nRetained upstream correspondence argument: lhs y=(sum_{i<4} y^{-i})^2-3 sum_{i<4} y^{-2i} written with inverses; I expanded both sides and the identity with -2(y^2+1)Q(y)/y^6 holds for y≠0 exactly as in the source. IsGreatest of {y≠0 | lhs y=0} at r is 'the largest real solution is r'.",
+      "definitions": "Q(y)=y^4-y^3-y^2-y+1, r=(1+sqrt13+sqrt(2sqrt13-2))/4.\n\nRetained upstream correspondence argument: lhs y=(sum_{i<4} y^{-i})^2-3 sum_{i<4} y^{-2i} written with inverses; I expanded both sides and the identity with -2(y^2+1)Q(y)/y^6 holds for y≠0 exactly as in the source. IsGreatest of {y≠0 | lhs y=0} at r is 'the largest real solution is r'.",
+      "dependencies": "Factorization Q(y)=(y^2-beta y+1)(y^2+(beta-1)y+1) with beta=(1+sqrt13)/2.\n\nRetained upstream correspondence argument: lhs y=(sum_{i<4} y^{-i})^2-3 sum_{i<4} y^{-2i} written with inverses; I expanded both sides and the identity with -2(y^2+1)Q(y)/y^6 holds for y≠0 exactly as in the source. IsGreatest of {y≠0 | lhs y=0} at r is 'the largest real solution is r'.",
+      "hypotheses": "y≠0.\n\nRetained upstream correspondence argument: lhs y=(sum_{i<4} y^{-i})^2-3 sum_{i<4} y^{-2i} written with inverses; I expanded both sides and the identity with -2(y^2+1)Q(y)/y^6 holds for y≠0 exactly as in the source. IsGreatest of {y≠0 | lhs y=0} at r is 'the largest real solution is r'.",
+      "nonvacuity": "r itself is a zero (Q(r)=0).\n\nRetained upstream correspondence argument: lhs y=(sum_{i<4} y^{-i})^2-3 sum_{i<4} y^{-2i} written with inverses; I expanded both sides and the identity with -2(y^2+1)Q(y)/y^6 holds for y≠0 exactly as in the source. IsGreatest of {y≠0 | lhs y=0} at r is 'the largest real solution is r'.",
+      "quantifiers": "For all y≠0 the identity holds; r is the greatest element of the set of nonzero real y where the left side vanishes.\n\nRetained upstream correspondence argument: lhs y=(sum_{i<4} y^{-i})^2-3 sum_{i<4} y^{-2i} written with inverses; I expanded both sides and the identity with -2(y^2+1)Q(y)/y^6 holds for y≠0 exactly as in the source. IsGreatest of {y≠0 | lhs y=0} at r is 'the largest real solution is r'.",
+      "scope_and_credit": "Original curated target direct-591f17ba38a2df22050eff48 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted. The identity was recorded by Charles L. Hohn in A289917. The proof is by Haobo Ma and Wenlin Zhang.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "147c8e9f911686ff6152354cefc17647a0056ed3c74614ad9793fdd1c65c49f7",
+  "repository": "lean4human/L4H-20261211-050931-7E82-HohnSAlgebraicIdentityAndTheLargestRootOfTheQuartic",
+  "reviewer_operation": "site-review-sQKv3yIngkNyRMpavhJ7gES-vs6ODIePYFdMvSs_ijE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Reused the existing Mathesis independent curation audit verbatim; no fresh model review. Catalog 7ea1d4b5561fbbe20736382d6615dba2f8cb0817 prepared-batch/bernath-a400645-consecutive-ratio.json, original source 23de23a646ef87f6cc28494851b6c56a6d3b64a3 at quote_1: bytes 51024..51210 sha256 0550072bfebfba421308ec86dc956dde481a5d6eee812f080a60943e7aee7a46, Target eab838a0e94d163125020bc21a5bf6ad3cfa87567773dd7184e09dd65e635f16. Upstream audit 68428c76a3afddd916bededd2a449a1296ffdf17074e4988a4a7dc0b668fa3a3. Source and Target bytes and bilingual statements match the receiver frozen version. Existing audit argument: lhs y=(sum_{i<4} y^{-i})^2-3 sum_{i<4} y^{-2i} written with inverses; I expanded both sides and the identity with -2(y^2+1)Q(y)/y^6 holds for y≠0 exactly as in the source. IsGreatest of {y≠0 | lhs y=0} at r is 'the largest real solution is r'. The reading notes state the published plain-language wording of the curated motivation, contribution and credit; statements, Target and audit are unchanged.",
+  "source_digest": "14760739ee1c065403bba645863a42e078fbd3b416d44ceba305c34c0e2e6f8d",
+  "target_id": "proposition"
+}
